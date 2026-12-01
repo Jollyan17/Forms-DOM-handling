@@ -10,3 +10,29 @@
 // "sara@mail.com": "Subscribed" and an empty input.
 
 // your code
+const form=document.getElementById('form');
+const error=document.getElementById('error');
+const success =document.getElementById('success');
+const input =document.getElementById('email');
+
+form.addEventListener('submit', (event)=>{
+    event.preventDefault();
+
+const emalV=input.value.trim();
+
+if (!emalV){
+    success.textContent="";
+    error.textContent="Email is required";
+    return;
+}
+
+
+    if(!emalV.includes('@') || !emalV.includes('.' )) {
+        error.textContent="Enter a valid email";
+        success.textContent=" ";
+        return;
+    }
+    error.textContent=" ";
+    success.textContent='Subscribed';
+    form.reset();
+})

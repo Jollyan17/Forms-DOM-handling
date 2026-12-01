@@ -8,3 +8,10 @@
 // Type "Aisha" and click: "Hello, Aisha".
 
 // your code
+const btn=document.getElementById('greet');
+const input=document.getElementById('name');
+const msg =document.getElementById('message');
+btn.addEventListener('click', ()=>{
+    btn.textContent = 'Greet again ';
+    msg.textContent=`Hello,${input.value}`;
+})

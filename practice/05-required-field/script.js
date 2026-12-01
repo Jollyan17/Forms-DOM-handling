@@ -10,3 +10,19 @@
 // Type a name and submit: green "Saved", no error.
 
 // your code
+const form=document.getElementById('form');
+const error=document.getElementById('error');
+const success =document.getElementById('success');
+const input =document.getElementById('name');
+
+form.addEventListener('submit', (event)=>{
+    event.preventDefault();
+    if(!input.value.trim()){
+        error.textContent="Name is required";
+        success.textContent="";
+    }
+    else{
+        success.textContent="Saved";
+        error.textContent="";
+    }
+})
